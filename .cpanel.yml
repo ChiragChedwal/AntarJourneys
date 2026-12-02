@@ -1,4 +1,34 @@
+
+---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/mrjihndeqvbf/public_html/
-    - /bin/cp index.html $DEPLOYPATH
+    - export DEPLOYPATH=/home/YOURUSERNAME/public_html/wp-content/themes/antar-journey/
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - /bin/mkdir -p "$DEPLOYPATH/images"
+
+    # WordPress theme files
+    - /bin/cp single-aj_destination.php "$DEPLOYPATH"
+    - /bin/cp single-aj_journey.php "$DEPLOYPATH"
+    - /bin/cp style.css "$DEPLOYPATH"
+    - /bin/cp archive-aj_journey.php "$DEPLOYPATH"
+    - /bin/cp footer.php "$DEPLOYPATH"
+    - /bin/cp front-page.php "$DEPLOYPATH"
+    - /bin/cp functions.php "$DEPLOYPATH"
+    - /bin/cp header.php "$DEPLOYPATH"
+    - /bin/cp index.php "$DEPLOYPATH"
+    - /bin/cp page.php "$DEPLOYPATH"
+    - /bin/cp README.txt "$DEPLOYPATH"
+
+    # Theme images
+    - /bin/cp "images/Golden Sunrise Along Varanasi Ghats.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Golden Sunrise Over Historic River Ghats.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Golden Sunrise Over Varanasi Ghats.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Golden-Hour Monastery Beneath Snowy Peaks.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Hampi Chariot at Golden Sunset.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Kamakhya Temple at Golden Hour.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Kamakhya Temple at Golden Sunset.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Ornate Ladakh Monastery Courtyard.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Riverside Temple in a Misty Mountain Valley.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Sunset Over an Ancient Stone Temple.png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Vibrant Temple by the Mountain River (1).png" "$DEPLOYPATH/images/"
+    - /bin/cp "images/Golden Hour at Varanasi Ghats.png" "$DEPLOYPATH/images/"
