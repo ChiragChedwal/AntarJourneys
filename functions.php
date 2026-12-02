@@ -1,6 +1,46 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+
+/**
+ * ANTAR Journey chapter image controls.
+ * Edit these from Appearance > Customize > ANTAR Chapter Images.
+ */
+function antar_journey_customize_register($wp_customize) {
+    $wp_customize->add_section('aj_chapter_images', array(
+        'title'       => __('ANTAR Chapter Images', 'antar-journey'),
+        'description' => __('Choose the photographs shown on the five chapter cards on your homepage. Leave a field unchanged to use the theme's default image.', 'antar-journey'),
+        'priority'    => 35,
+    ));
+
+    $chapters = array(
+        'calling'    => '01 — The Calling (Kainchi Dham)',
+        'awakening'  => '02 — The Awakening (Varanasi)',
+        'recharge'   => '03 — Recharge (Rishikesh)',
+        'heart'      => '04 — The Heart (Ladakh)',
+        'beyond'     => '05 — The Beyond (Kamakhya)',
+    );
+
+    foreach ($chapters as $key => $label) {
+        $setting = 'aj_chapter_' . $key . '_image';
+        $wp_customize->add_setting($setting, array(
+            'default'           => '',
+            'sanitize_callback' => 'esc_url_raw',
+            'transport'         => 'refresh',
+        ));
+        $wp_customize->add_control(new WP_Customize_Image_Control(
+            $wp_customize,
+            $setting,
+            array(
+                'label'    => __($label, 'antar-journey'),
+                'section'  => 'aj_chapter_images',
+                'settings' => $setting,
+            )
+        ));
+    }
+}
+add_action('customize_register', 'antar_journey_customize_register');
+
 function antar_journey_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
