@@ -11,13 +11,47 @@
 </div></div></section>
 <section class="aj-section aj-dark"><div class="aj-wrap aj-center"><div class="aj-kicker">WHY TRAVEL WITH ANTAR</div><h2>Thoughtfully Curated. Meaningfully Experienced.</h2><p class="aj-intro">A more personal way to explore India's spiritual heritage, with the details thoughtfully planned.</p><div class="aj-pillars"><div class="aj-pillar"><b>01</b><h3>Small Groups</h3><p>Up to 20 travellers, creating a more personal group experience.</p></div><div class="aj-pillar"><b>02</b><h3>Curated Journeys</h3><p>Destinations selected for their spiritual and cultural significance.</p></div><div class="aj-pillar"><b>03</b><h3>Planned with Care</h3><p>Clear itineraries and travel coordination from start to finish.</p></div><div class="aj-pillar"><b>04</b><h3>Shared Experiences</h3><p>Meet like-minded travellers and create memories together.</p></div></div></div></section>
 <section class="aj-section aj-trips" id="journeys"><div class="aj-wrap"><div class="aj-center"><div class="aj-kicker">FIND YOUR NEXT EXPERIENCE</div><h2>Upcoming Spiritual Journeys</h2><p class="aj-intro">Explore upcoming group batches. Enquire with our team for confirmed details.</p></div><div class="aj-trip-grid">
-<?php $journeys=new WP_Query(array('post_type'=>'aj_journey','posts_per_page'=>3,'post_status'=>'publish','meta_key'=>'aj_batch_dates','orderby'=>'meta_value','order'=>'ASC'));
-if($journeys->have_posts()):while($journeys->have_posts()):$journeys->the_post();$dest=get_post_meta(get_the_ID(),'aj_destination',true); ?>
-<article class="aj-trip"><?php if(has_post_thumbnail())the_post_thumbnail('large');else echo '<img src="<?php echo esc_url(get_theme_file_uri('/image/Golden Sunrise Over Varanasi Ghats.png')); ?>" alt="">'; ?><div class="aj-trip-body"><span class="aj-status"><?php echo esc_html(get_post_meta(get_the_ID(),'aj_status',true) ?: 'Enquire for details'); ?></span><h3><?php the_title(); ?></h3><div class="aj-meta">◷ <?php echo esc_html(get_post_meta(get_the_ID(),'aj_duration',true)); ?><br>⌖ Departure: <?php echo esc_html(get_post_meta(get_the_ID(),'aj_departure',true) ?: 'To be confirmed'); ?><br>▦ Dates: <?php echo esc_html(get_post_meta(get_the_ID(),'aj_batch_dates',true) ?: 'To be announced'); ?></div><div class="aj-price"><?php echo esc_html(get_post_meta(get_the_ID(),'aj_price',true) ?: 'Price on enquiry'); ?></div><a class="aj-button" href="<?php the_permalink(); ?>">View Journey & Enquire</a></div></article>
-<?php endwhile;wp_reset_postdata();else: ?><p class="aj-intro">Upcoming batches will appear here once added by your team in the WordPress dashboard.</p><?php endif; ?>
+<?php
+$journeys = new WP_Query(array(
+    'post_type'      => 'aj_journey',
+    'posts_per_page' => 3,
+    'post_status'    => 'publish',
+    'meta_key'       => 'aj_batch_dates',
+    'orderby'        => 'meta_value',
+    'order'          => 'ASC',
+));
+
+if ($journeys->have_posts()) :
+    while ($journeys->have_posts()) :
+        $journeys->the_post();
+?>
+<article class="aj-trip">
+    <?php
+    if (has_post_thumbnail()) {
+        the_post_thumbnail('large');
+    } else {
+        echo '<img src="' . esc_url(get_theme_file_uri('/image/Golden Sunrise Over Varanasi Ghats.png')) . '" alt="">';
+    }
+    ?>
+    <div class="aj-trip-body">
+        <span class="aj-status"><?php echo esc_html(get_post_meta(get_the_ID(), 'aj_status', true) ?: 'Enquire for details'); ?></span>
+        <h3><?php the_title(); ?></h3>
+        <div class="aj-meta">◷ <?php echo esc_html(get_post_meta(get_the_ID(), 'aj_duration', true)); ?><br>⌖ Departure: <?php echo esc_html(get_post_meta(get_the_ID(), 'aj_departure', true) ?: 'To be confirmed'); ?><br>▦ Dates: <?php echo esc_html(get_post_meta(get_the_ID(), 'aj_batch_dates', true) ?: 'To be announced'); ?></div>
+        <div class="aj-price"><?php echo esc_html(get_post_meta(get_the_ID(), 'aj_price', true) ?: 'Price on enquiry'); ?></div>
+        <a class="aj-button" href="<?php the_permalink(); ?>">View Journey &amp; Enquire</a>
+    </div>
+</article>
+<?php
+    endwhile;
+    wp_reset_postdata();
+else :
+?>
+<p class="aj-intro">Upcoming batches will appear here once added by your team in the WordPress dashboard.</p>
+<?php endif; ?>
 </div><div class="aj-center" style="margin-top:25px"><a class="aj-button" href="<?php echo esc_url(get_post_type_archive_link('aj_journey')); ?>">View All Journeys</a></div></div></section>
 <section class="aj-section"><div class="aj-wrap aj-center"><div class="aj-kicker">SIMPLE & PERSONAL</div><h2>Your Journey in Four Steps</h2><p class="aj-intro">From the first enquiry to the day you travel, our team will help you understand the journey and prepare for the experience.</p><div class="aj-steps"><div class="aj-step"><div class="aj-step-num">1</div><h3>Explore</h3><p>Discover a destination and find a journey that interests you.</p></div><div class="aj-step"><div class="aj-step-num">2</div><h3>Enquire</h3><p>Share your details and preferred travel plans with us.</p></div><div class="aj-step"><div class="aj-step-num">3</div><h3>Connect</h3><p>Our team contacts you with the itinerary, price and availability.</p></div><div class="aj-step"><div class="aj-step-num">4</div><h3>Experience</h3><p>Confirm your place and get ready to travel together.</p></div></div></div></section>
 <section class="aj-section" id="about" style="background:#f0ece3"><div class="aj-wrap aj-story"><img src="<?php echo esc_url(get_theme_file_uri('/image/Sunset Over an Ancient Stone Temple.png')); ?>" alt="Indian architecture"><div><div class="aj-kicker">OUR STORY</div><h2>A Different Way to Experience Spiritual India.</h2><p>ANTAR Journey was created with a simple thought: to make meaningful spiritual travel more accessible through thoughtfully organised group experiences.</p><p>We bring people together to explore sacred destinations, understand traditions, experience local culture and take time for themselves.</p><p><strong>ANTAR JOURNEY · A SUB-BRAND OF ANTAR</strong></p></div></div></section>
 <section class="aj-section aj-center" id="experiences"><div class="aj-wrap"><div class="aj-kicker">MOMENTS THAT MATTER</div><h2>Every Journey Has a Story.</h2><p class="aj-intro">A glimpse of the sacred places, shared moments and experiences that make each journey memorable.</p><div class="aj-gallery"><img src="<?php echo esc_url(get_theme_file_uri('/image/Golden Sunrise Along Varanasi Ghats.png')); ?>" alt=""><img src="<?php echo esc_url(get_theme_file_uri('/image/Ornate Ladakh Monastery Courtyard.png')); ?>" alt=""><img src="<?php echo esc_url(get_theme_file_uri('/image/Kamakhya Temple at Golden Sunset.png')); ?>" alt=""></div></div></section>
 <section class="aj-section aj-cta" id="enquire"><div class="aj-wrap"><div class="aj-kicker">TAKE THE FIRST STEP</div><h2>Your Journey Is Waiting.</h2><p class="aj-intro">Find a destination that speaks to you. Tell us what you are looking for, and our team will help you explore the possibilities.</p><?php echo antar_journey_form(); ?></div></section>
-</main><?php get_footer(); ?>
+</main>
+<?php get_footer(); ?>
